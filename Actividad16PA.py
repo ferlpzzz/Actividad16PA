@@ -52,7 +52,7 @@ def delete_book():
         print("No se ha encontrado el libro")
         return
     for book in deletes:
-        library.pop(book)
+        library.remove(book)
         print(f"Se ha eliminado correctamente el libro: {book.title}")
 while True:
     try:
