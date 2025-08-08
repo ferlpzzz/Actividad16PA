@@ -38,7 +38,7 @@ def show_library():
         return
     print("\n Lista de libros agregados:")
     for i, book in enumerate(library, 1):
-        print(f'{i}. {book.title} - {book.author} ({book.year})')
+        print(f'{i}- {book.title} de {book.author} ({book.year})')
 def delete_book():
     if not library:
         print('No hay libros para eliminar')
@@ -54,4 +54,21 @@ def delete_book():
     for book in deletes:
         library.pop(book)
         print(f"Se ha eliminado correctamente el libro: {book.title}")
-
+while True:
+    try:
+        menu()
+        option = input("ELige una opcion (1-4): ").strip()
+        match option:
+            case "1":
+                add_book()
+            case "2":
+                show_library()
+            case "3":
+                delete_book()
+            case "4":
+                print("Gracias por usar el sistema, nos vemos pronto :)")
+                break
+            case _:
+                print("Opcion no valida, ingresa una opcion del 1 al 4")
+    except Exception as e:
+        print(f"ERROR. Lo sentimos ocurrio un error inesperado: {str(e)}")
