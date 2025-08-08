@@ -32,3 +32,26 @@ def add_book():
         print(f"Libro {title} de {author} ({year}) ha sido agregado exitosamente")
     except Exception as e:
         print(f"Error inesperado, lo sentimos. {str(e)}")
+def show_library():
+    if not library:
+        print("\n Aun no hay libros registrados")
+        return
+    print("\n Lista de libros agregados:")
+    for i, book in enumerate(library, 1):
+        print(f'{i}. {book.title} - {book.author} ({book.year})')
+def delete_book():
+    if not library:
+        print('No hay libros para eliminar')
+        return
+    title = input("Titulo del libro a eliminar: ").strip().lower()
+    if not title:
+        print("ERROR. Debe ingresar un titulo")
+        return
+    deletes=[book for book in library if book.title.lower() == title]
+    if not deletes:
+        print("No se ha encontrado el libro")
+        return
+    for book in deletes:
+        library.pop(book)
+        print(f"Se ha eliminado correctamente el libro: {book.title}")
+
