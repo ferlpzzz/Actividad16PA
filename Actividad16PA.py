@@ -66,7 +66,7 @@ while True:
             case "3":
                 delete_book()
             case "4":
-                print("Gracias por usar el sistema, nos vemos pronto :)")
+                print("Gracias por usar el sistema, nos vemos pronto :) ")
                 break
             case _:
                 print("Opcion no valida, ingresa una opcion del 1 al 4")
